@@ -69,6 +69,7 @@ fun HomeScreen(
 
   BoxWithConstraints(modifier = modifier.fillMaxSize()) {
     val isTabletOrWide = maxWidth >= 680.dp
+    val isWideTablet = maxWidth >= 900.dp
 
     StageBackdropCanvas(
       theme = progress.selectedTheme,
@@ -267,7 +268,7 @@ fun HomeScreen(
       }
 
       val columns = when {
-        maxWidth >= 900.dp -> 4
+        isWideTablet -> 4
         isTabletOrWide -> 3
         else -> 2
       }
